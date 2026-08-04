@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import owernimg from "../assets/cc/owernimg.jpeg";
+import owernimg from "../assets/CC/owernimg.jpeg";
 
 export default function About() {
   const whyChoose = [
