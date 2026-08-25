@@ -158,7 +158,7 @@ export default function About() {
                   <p className="text-[10px] uppercase tracking-[3px] text-sky-100">
                     Founder & CEO
                   </p>
-                  <p className="text-lg font-black">Heteshanh Pinjari</p>
+                  <p className="text-lg font-black">Attesham pinjari</p>
                 </div>
               </div>
             </div>
@@ -169,7 +169,7 @@ export default function About() {
                 Owner Information
               </p>
               <h2 className="text-4xl md:text-5xl font-black text-black mt-5 leading-tight">
-                Heteshanh Pinjari
+                Attesham Pinjari
               </h2>
               <p className="text-sky-600 text-lg mt-3 font-semibold">
                 Founder of Core Computer & CCTV
