@@ -1,6 +1,6 @@
+import PageHero, { heroBtnPrimary, heroBtnGhost } from "../components/PageHero.jsx";
 import {
   Cpu,
-  ShieldCheck,
   Check,
   ArrowRight,
   Phone,
@@ -45,7 +45,7 @@ export default function About() {
 
   <link
     rel="canonical"
-    href="https://yourdomain.com/about"
+    href="https://www.corecomputercctv.in/about"
   />
 
   {/* Open Graph */}
@@ -59,11 +59,11 @@ export default function About() {
   />
   <meta
     property="og:image"
-    content="https://yourdomain.com/og-about.jpg"
+    content="https://www.corecomputercctv.in/og-image.jpg"
   />
   <meta
     property="og:url"
-    content="https://yourdomain.com/about"
+    content="https://www.corecomputercctv.in/about"
   />
   <meta property="og:type" content="website" />
 
@@ -79,7 +79,7 @@ export default function About() {
   />
   <meta
     name="twitter:image"
-    content="https://yourdomain.com/og-about.jpg"
+    content="https://www.corecomputercctv.in/og-image.jpg"
   />
 
   {/* Geo SEO */}
@@ -90,56 +90,20 @@ export default function About() {
 </Helmet>
       {/* ================= HERO ================= */}
        
-      <div className="relative bg-gradient-to-br from-sky-50 via-white to-blue-50 overflow-hidden">
-        {/* grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.06]"
-          style={{
-            backgroundImage:
-              "linear-gradient(#0ea5e9 1px, transparent 1px), linear-gradient(90deg, #0ea5e9 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-          }}
-        />
-        {/* glows */}
-        <div className="absolute -top-32 -left-32 w-[30rem] h-[30rem] bg-sky-300/30 blur-[120px]" />
-        <div className="absolute -bottom-32 -right-32 w-[30rem] h-[30rem] bg-blue-300/20 blur-[120px]" />
-
-        {/* diagonal accent */}
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-sky-100/60 to-transparent skew-x-12" />
-
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-10 py-28 md:py-36 text-center">
-          <span className="inline-flex items-center gap-2 bg-white border border-sky-200 text-sky-600 text-[11px] uppercase tracking-[5px] font-bold px-5 py-2 shadow-sm">
-            <ShieldCheck size={14} /> About Core Computer
-          </span>
-
-          <h1 className="mt-8 text-4xl md:text-6xl lg:text-7xl font-black text-gray-900 leading-[1.05]">
-            Powering Surat With <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-blue-600">
-              Technology & Security
-            </span>
-          </h1>
-
-          <p className="mt-7 text-gray-500 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-            15+ years of trust in custom PC builds, computer repair, premium
-            accessories and professional CCTV security solutions.
-          </p>
-
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link
-              to="/products"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-sky-500 text-white text-xs font-bold uppercase tracking-widest hover:bg-sky-600 transition shadow-lg shadow-sky-200"
-            >
-              Explore Products <ArrowRight size={16} />
-            </Link>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-3 px-8 py-4 border border-sky-300 text-sky-700 text-xs font-bold uppercase tracking-widest hover:bg-sky-500 hover:text-white hover:border-sky-500 transition"
-            >
-              Contact Us
-            </Link>
-          </div>
-        </div>
-      </div>
+      <PageHero
+        crumb="About"
+        eyebrow="About Core Computer"
+        title="Powering Surat With"
+        highlight="Technology & Security"
+        subtitle="15+ years of trust in custom PC builds, computer repair, premium accessories and professional CCTV security solutions."
+      >
+        <Link to="/products" className={heroBtnPrimary}>
+          Explore Products <ArrowRight size={16} />
+        </Link>
+        <Link to="/contact" className={heroBtnGhost}>
+          Contact Us
+        </Link>
+      </PageHero>
 
       {/* ================= OWNER SECTION ================= */}
       <div className="bg-white py-24">
@@ -185,7 +149,7 @@ export default function About() {
               {/* INFO */}
               <div className="space-y-5 mt-9">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-sky-500 text-white flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 bg-sky-500 text-white flex items-center justify-center shrink-0 rounded-xl">
                     <Phone size={18} />
                   </div>
                   <div>
@@ -199,7 +163,7 @@ export default function About() {
                 </div>
 
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-sky-500 text-white flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 bg-sky-500 text-white flex items-center justify-center shrink-0 rounded-xl">
                     <Mail size={18} />
                   </div>
                   <div>
@@ -213,7 +177,7 @@ export default function About() {
                 </div>
 
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-sky-500 text-white flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 bg-sky-500 text-white flex items-center justify-center shrink-0 rounded-xl">
                     <MapPin size={18} />
                   </div>
                   <div>
@@ -246,9 +210,9 @@ export default function About() {
 
           <div className="grid md:grid-cols-2 gap-8">
             {/* Vision */}
-            <div className="group relative bg-white border border-gray-200 p-10 hover:bg-sky-500 duration-500 overflow-hidden">
+            <div className="group relative bg-white border border-gray-200 p-10 hover:bg-sky-500 duration-500 overflow-hidden rounded-2xl">
               <div className="absolute top-0 left-0 w-full h-1 bg-sky-500 group-hover:bg-white duration-500" />
-              <div className="w-16 h-16 bg-sky-500 text-white flex items-center justify-center group-hover:bg-white group-hover:text-sky-500 duration-500">
+              <div className="w-16 h-16 bg-sky-500 text-white flex items-center justify-center group-hover:bg-white group-hover:text-sky-500 duration-500 rounded-xl">
                 <Eye size={30} />
               </div>
               <h3 className="mt-7 text-2xl font-black text-black group-hover:text-white duration-500">
@@ -262,9 +226,9 @@ export default function About() {
             </div>
 
             {/* Mission */}
-            <div className="group relative bg-white border border-gray-200 p-10 hover:bg-sky-500 duration-500 overflow-hidden">
+            <div className="group relative bg-white border border-gray-200 p-10 hover:bg-sky-500 duration-500 overflow-hidden rounded-2xl">
               <div className="absolute top-0 left-0 w-full h-1 bg-sky-500 group-hover:bg-white duration-500" />
-              <div className="w-16 h-16 bg-sky-500 text-white flex items-center justify-center group-hover:bg-white group-hover:text-sky-500 duration-500">
+              <div className="w-16 h-16 bg-sky-500 text-white flex items-center justify-center group-hover:bg-white group-hover:text-sky-500 duration-500 rounded-xl">
                 <Target size={30} />
               </div>
               <h3 className="mt-7 text-2xl font-black text-black group-hover:text-white duration-500">
@@ -292,14 +256,14 @@ export default function About() {
                 Trusted Computer & CCTV Service
               </h2>
               <p className="mt-6 text-gray-500 text-sm leading-relaxed">
-                15+ saal ke experience ke saath, hum har customer ko genuine
-                products, honest pricing aur expert service dete hain — gaming PC
-                se lekar office CCTV setup tak.
+                With 15+ years of experience, we give every customer genuine
+                products, honest pricing and expert service — from gaming PCs
+                to office CCTV setups.
               </p>
 
               <div className="mt-10 flex items-center gap-8">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-sky-500 text-white flex items-center justify-center">
+                  <div className="w-12 h-12 bg-sky-500 text-white flex items-center justify-center rounded-xl">
                     <Award size={22} />
                   </div>
                   <div>
@@ -310,7 +274,7 @@ export default function About() {
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-sky-500 text-white flex items-center justify-center">
+                  <div className="w-12 h-12 bg-sky-500 text-white flex items-center justify-center rounded-xl">
                     <Cpu size={22} />
                   </div>
                   <div>
@@ -327,7 +291,7 @@ export default function About() {
               {whyChoose.map((item, i) => (
                 <div
                   key={i}
-                  className="group border border-gray-200 bg-[#f8f9fc] px-8 py-6 flex items-center justify-between hover:bg-sky-500 duration-300"
+                  className="group border border-gray-200 bg-[#f8f9fc] px-8 py-6 flex items-center justify-between hover:bg-sky-500 duration-300 rounded-2xl"
                 >
                   <div className="flex items-center gap-5">
                     <span className="text-xl font-black text-sky-600 group-hover:text-white duration-300">
@@ -357,15 +321,15 @@ export default function About() {
               Ready to Build or Secure <br /> Your Setup?
             </h2>
             <p className="mt-4 text-white/80 max-w-md">
-              Free consultation lo — hum aapke budget aur zaroorat ke hisaab se
-              best solution suggest karenge.
+              Get a free consultation — we'll suggest the best solution for
+              your budget and needs.
             </p>
           </div>
           <a
             href="https://wa.me/918320534740"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 px-10 py-5 bg-white text-sky-600 text-xs font-bold uppercase tracking-widest hover:bg-gray-100 transition whitespace-nowrap"
+            className="inline-flex items-center gap-3 px-10 py-5 bg-white text-sky-600 text-xs font-bold uppercase tracking-widest hover:bg-gray-100 transition whitespace-nowrap rounded-xl"
           >
             Get Free Quote <ArrowRight size={18} />
           </a>

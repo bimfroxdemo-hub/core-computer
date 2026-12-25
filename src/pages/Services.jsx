@@ -1,3 +1,4 @@
+import PageHero from "../components/PageHero.jsx";
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -87,7 +88,7 @@ export default function Services() {
 
   <link
     rel="canonical"
-    href="https://yourdomain.com/services"
+    href="https://www.corecomputercctv.in/services"
   />
 
   {/* Open Graph */}
@@ -102,11 +103,11 @@ export default function Services() {
   />
   <meta
     property="og:url"
-    content="https://yourdomain.com/services"
+    content="https://www.corecomputercctv.in/services"
   />
   <meta
     property="og:image"
-    content="https://yourdomain.com/og-services.jpg"
+    content="https://www.corecomputercctv.in/og-image.jpg"
   />
   <meta property="og:site_name" content="Core Computer & CCTV" />
 
@@ -122,7 +123,7 @@ export default function Services() {
   />
   <meta
     name="twitter:image"
-    content="https://yourdomain.com/og-services.jpg"
+    content="https://www.corecomputercctv.in/og-image.jpg"
   />
   <script type="application/ld+json">
 {JSON.stringify({
@@ -149,24 +150,15 @@ export default function Services() {
       <main className="bg-white min-h-screen font-sans">
 
         {/* ===== HERO BANNER ===== */}
-        <section className="relative h-[320px] md:h-[400px] flex items-center justify-center overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1400&q=80"
-            alt="Workshop"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-blue-950/80 via-blue-900/70 to-blue-950/90" />
-
-          <div className="relative z-10 text-center px-6">
-            <nav className="text-xs md:text-sm text-sky-300 mb-4 tracking-wide font-medium">
-              Home <span className="mx-2">/</span> Services
-            </nav>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-white tracking-tight leading-none">
-              Services
-            </h1>
-            <div className="w-16 h-1 bg-sky-400 mx-auto mt-6" />
-          </div>
-        </section>
+        <PageHero
+          crumb="Services"
+          eyebrow="What we do"
+          title="Repair &"
+          highlight="Service Solutions"
+          subtitle="From chip-level motherboard engineering to enterprise AMC contracts — fast turnaround, honest pricing."
+          image="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1400&q=80"
+          compact
+        />
 
         {/* ===== INTRO ===== */}
         <section className="max-w-6xl mx-auto px-6 pt-16 pb-8 text-center">
@@ -189,7 +181,7 @@ export default function Services() {
               return (
                 <article
                   key={service.id}
-                  className="group bg-white  shadow-[0_4px_25px_-8px_rgba(14,165,233,0.15)] border border-sky-50 overflow-hidden hover:shadow-[0_20px_50px_-12px_rgba(14,165,233,0.25)] hover:-translate-y-1.5 transition-all duration-300"
+                  className="group bg-white shadow-[0_4px_25px_-8px_rgba(14,165,233,0.15)] border border-sky-50 overflow-hidden hover:shadow-[0_20px_50px_-12px_rgba(14,165,233,0.25)] hover:-translate-y-1.5 transition-all duration-300 rounded-2xl"
                 >
                   {/* Image Area - Clean, no overlap */}
                   <div className="relative h-52 overflow-hidden">
@@ -211,8 +203,8 @@ export default function Services() {
 <div className=" pb-7 px-6 text-center relative">
 
   {/* Icon - Fully Visible, Slightly Up, No Overlap */}
-  <div className="flex justify-center mb-5  relative z-10 -translate-y-4">
-    <div className="w-14 h-14 bg-gradient-to-br from-sky-500 to-blue-700  flex items-center justify-center text-white shadow-xl shadow-sky-600/20 ring-[3px] ring-white group-hover:rotate-6 transition-transform duration-300">
+  <div className="flex justify-center mb-5 relative z-10 -translate-y-4 rounded-2xl">
+    <div className="w-14 h-14 bg-gradient-to-br from-sky-500 to-blue-700  flex items-center justify-center text-white shadow-xl shadow-sky-600/20 ring-[3px] ring-white group-hover:rotate-6 transition-transform duration-300 rounded-xl">
       <Icon size={22} strokeWidth={2.5} />
     </div>
   </div>
@@ -227,7 +219,7 @@ export default function Services() {
                     {/* Specs Tags */}
                     <div className="flex flex-wrap justify-center gap-2 mb-5">
                       {service.specs.map((spec) => (
-                        <span key={spec} className="text-[10px] font-bold text-sky-700 bg-sky-50 px-2.5 py-1  border border-sky-100 tracking-wide">
+                        <span key={spec} className="text-[10px] font-bold text-sky-700 bg-sky-50 px-2.5 py-1 border border-sky-100 tracking-wide rounded-full">
                           {spec}
                         </span>
                       ))}
@@ -236,7 +228,7 @@ export default function Services() {
                     {/* Read More Button */}
                     <a
                       href="https://wa.me/918905120550"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold  transition shadow-md shadow-sky-600/20 hover:shadow-lg hover:shadow-sky-600/30"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold  transition shadow-md shadow-sky-600/20 hover:shadow-lg hover:shadow-sky-600/30 rounded-xl"
                     >
                       WhatsApp Now <ArrowRight size={13} />
                     </a>
@@ -274,7 +266,7 @@ export default function Services() {
                 </ul>
               </div>
 
-              <div className="bg-white  p-8 shadow-lg shadow-sky-900/5 border border-sky-100">
+              <div className="bg-white  p-8 shadow-lg shadow-sky-900/5 border border-sky-100 rounded-2xl">
                 <h4 className="text-sm font-black text-sky-600 tracking-widest uppercase mb-6">How It Works</h4>
                 <div className="space-y-5">
                   {[
@@ -306,7 +298,7 @@ export default function Services() {
               { num: "30", label: "Day Warranty" },
               { num: "4", label: "Step Process" }
             ].map((stat) => (
-              <div key={stat.label} className="text-center bg-white  py-8 shadow-sm border border-sky-50">
+              <div key={stat.label} className="text-center bg-white py-8 shadow-sm border border-sky-50 rounded-2xl">
                 <h3 className="text-3xl font-black text-sky-600">{stat.num}</h3>
                 <p className="text-xs font-bold text-gray-400 mt-2 tracking-wide uppercase">{stat.label}</p>
               </div>
@@ -324,10 +316,10 @@ export default function Services() {
               Call or WhatsApp us for quick pickup service across Surat.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-3">
-              <a href="https://wa.me/918905120550" className="px-8 py-3.5 bg-white text-blue-700 font-black text-sm  hover:bg-sky-50 transition shadow-lg">
+              <a href="https://wa.me/918905120550" className="px-8 py-3.5 bg-white text-blue-700 font-black text-sm  hover:bg-sky-50 transition shadow-lg rounded-xl">
                 WhatsApp Now
               </a>
-              <Link to="/contact" className="px-8 py-3.5 border border-white/30 text-white font-bold text-sm  hover:bg-white/10 transition">
+              <Link to="/contact" className="px-8 py-3.5 border border-white/30 text-white font-bold text-sm  hover:bg-white/10 transition rounded-xl">
                 Contact Office
               </Link>
             </div>

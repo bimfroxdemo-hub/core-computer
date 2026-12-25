@@ -1,3 +1,4 @@
+import PageHero from "../components/PageHero.jsx";
 import {
   Phone,
   Mail,
@@ -9,6 +10,28 @@ import {
 import { Helmet } from "react-helmet-async";
 
 export default function Contact() {
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    const data = new FormData(event.currentTarget);
+    const text = [
+      "New enquiry from the website",
+      `Name: ${data.get("name")}`,
+      `Phone: ${data.get("phone")}`,
+      data.get("email") ? `Email: ${data.get("email")}` : null,
+      `Message: ${data.get("message")}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    window.open(
+      `https://wa.me/918905120550?text=${encodeURIComponent(text)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+    event.currentTarget.reset();
+  }
+
   return (
     <>
       {/* ================= SEO (ON PAGE SEO) ================= */}
@@ -40,21 +63,21 @@ export default function Contact() {
 
   <meta
     property="og:url"
-    content="https://yourdomain.com/contact"
+    content="https://www.corecomputercctv.in/contact"
   />
 
   <link
     rel="canonical"
-    href="https://yourdomain.com/contact"
+    href="https://www.corecomputercctv.in/contact"
   />
 
-  {/* 👇 Ye sab bhi yahi add karna hai */}
+  {/* Additional SEO tags */}
   <meta name="robots" content="index, follow" />
   <meta name="language" content="English" />
   <meta name="geo.region" content="IN-GJ" />
   <meta name="geo.placename" content="Surat" />
 
-  {/* 👇 JSON-LD bhi Helmet ke andar */}
+  {/* JSON-LD inside Helmet */}
   <script type="application/ld+json">
     {JSON.stringify({
       "@context": "https://schema.org",
@@ -62,15 +85,24 @@ export default function Contact() {
       name: "Core Computer & CCTV",
       telephone: "+918320534740",
       email: "corecomputer117@gmail.com",
-      url: "https://yourdomain.com"
+      url: "https://www.corecomputercctv.in"
     })}
   </script>
 
 </Helmet>
+      <PageHero
+        crumb="Contact"
+        eyebrow="We'd love to hear from you"
+        title="Get in"
+        highlight="Touch"
+        subtitle="Computer repair, CCTV installation, laptop service or a custom PC build — tell us what you need."
+        compact
+      />
+
       {/* ================= PAGE ================= */}
       <section className="w-full bg-white overflow-hidden">
 
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-32 pb-20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-20">
 
           <div className="grid lg:grid-cols-2 gap-16 items-start">
 
@@ -81,9 +113,9 @@ export default function Contact() {
                 Contact Us
               </p>
 
-              <h1 className="text-4xl md:text-5xl font-semibold text-black leading-tight mt-4">
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight mt-4">
                 Contact Core Computer & CCTV Surat
-              </h1>
+              </h2>
 
               <p className="text-sm text-gray-500 leading-relaxed mt-5 max-w-md">
                 Get in touch for computer repair, CCTV installation,
@@ -93,8 +125,8 @@ export default function Contact() {
               <div className="space-y-5 mt-10">
 
                 {/* PHONE */}
-                <div className="flex items-start gap-4 border border-gray-200 p-5">
-                  <div className="w-12 h-12 bg-blue-600 text-white flex items-center justify-center">
+                <div className="flex items-start gap-4 border border-gray-200 p-5 rounded-2xl">
+                  <div className="w-12 h-12 bg-blue-600 text-white flex items-center justify-center rounded-xl">
                     <Phone size={18} />
                   </div>
 
@@ -112,8 +144,8 @@ export default function Contact() {
                 </div>
 
                 {/* EMAIL */}
-                <div className="flex items-start gap-4 border border-gray-200 p-5">
-                  <div className="w-12 h-12 bg-blue-600 text-white flex items-center justify-center">
+                <div className="flex items-start gap-4 border border-gray-200 p-5 rounded-2xl">
+                  <div className="w-12 h-12 bg-blue-600 text-white flex items-center justify-center rounded-xl">
                     <Mail size={18} />
                   </div>
 
@@ -128,8 +160,8 @@ export default function Contact() {
                 </div>
 
                 {/* ADDRESS */}
-                <div className="flex items-start gap-4 border border-gray-200 p-5">
-                  <div className="w-12 h-12 bg-blue-600 text-white flex items-center justify-center">
+                <div className="flex items-start gap-4 border border-gray-200 p-5 rounded-2xl">
+                  <div className="w-12 h-12 bg-blue-600 text-white flex items-center justify-center rounded-xl">
                     <MapPin size={18} />
                   </div>
 
@@ -146,8 +178,8 @@ export default function Contact() {
                 </div>
 
                 {/* TIME */}
-                <div className="flex items-start gap-4 border border-gray-200 p-5">
-                  <div className="w-12 h-12 bg-blue-600 text-white flex items-center justify-center">
+                <div className="flex items-start gap-4 border border-gray-200 p-5 rounded-2xl">
+                  <div className="w-12 h-12 bg-blue-600 text-white flex items-center justify-center rounded-xl">
                     <Clock3 size={18} />
                   </div>
 
@@ -165,7 +197,7 @@ export default function Contact() {
             </div>
 
             {/* ================= FORM ================= */}
-            <div className="border border-gray-200 p-10 bg-[#f8f9fc] mt-20">
+            <div className="border border-gray-200 p-10 bg-[#f8f9fc] mt-20 rounded-2xl">
 
               <p className="text-[10px] tracking-[4px] uppercase text-blue-600 font-semibold">
                 Send Message
@@ -175,35 +207,42 @@ export default function Contact() {
                 Request Service
               </h2>
 
-              <form className="mt-8 space-y-5">
+              <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
 
                 <input
                   type="text"
                   placeholder="Your Name"
-                  className="w-full border border-gray-300 bg-white px-5 py-4 text-sm outline-none focus:border-blue-600"
+                  name="name"
+                  required
+                  className="w-full border border-gray-300 bg-white px-5 py-4 text-sm outline-none focus:border-blue-600 rounded-xl focus:ring-4 focus:ring-sky-100 transition"
                 />
 
                 <input
                   type="text"
                   placeholder="Phone Number"
-                  className="w-full border border-gray-300 bg-white px-5 py-4 text-sm outline-none focus:border-blue-600"
+                  name="phone"
+                  required
+                  className="w-full border border-gray-300 bg-white px-5 py-4 text-sm outline-none focus:border-blue-600 rounded-xl focus:ring-4 focus:ring-sky-100 transition"
                 />
 
                 <input
                   type="email"
                   placeholder="Email Address"
-                  className="w-full border border-gray-300 bg-white px-5 py-4 text-sm outline-none focus:border-blue-600"
+                  name="email"
+                  className="w-full border border-gray-300 bg-white px-5 py-4 text-sm outline-none focus:border-blue-600 rounded-xl focus:ring-4 focus:ring-sky-100 transition"
                 />
 
                 <textarea
                   rows="5"
                   placeholder="Your Message"
-                  className="w-full border border-gray-300 bg-white px-5 py-4 text-sm outline-none resize-none focus:border-blue-600"
+                  name="message"
+                  required
+                  className="w-full border border-gray-300 bg-white px-5 py-4 text-sm outline-none resize-none focus:border-blue-600 rounded-xl focus:ring-4 focus:ring-sky-100 transition"
                 />
 
                 <button
                   type="submit"
-                  className="px-7 py-4 bg-black text-white text-sm flex items-center gap-3 hover:bg-blue-600 duration-300"
+                  className="inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-sky-500/30 transition hover:-translate-y-0.5 hover:shadow-xl"
                 >
                   Send Message
                   <ArrowRight size={15} />
@@ -232,13 +271,14 @@ export default function Contact() {
             </h2>
           </div>
 
-          <div className="overflow-hidden  shadow-2xl border border-gray-200 h-[450px]">
+          <div className="overflow-hidden shadow-2xl border border-gray-200 h-[450px] rounded-2xl">
             <iframe
               title="Core Computer & CCTV Location"
-              src="https://www.google.com/maps?q=117+Vaibhav+Lakshmi+Shopping+Sangam+Chokdi+Bhestan+Surat+Gujarat&output=embed"
-              className="w-full h-full"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3721.7538227982577!2d72.84428807513255!3d21.12237858455684!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be0517d7b8e06f5%3A0x9d73aa92cf9c6135!2sCore%20Computers%20%26%20CCTV!5e0!3m2!1sen!2sin!4v1798192740646!5m2!1sen!2sin"
+              className="w-full h-full border-0"
               loading="lazy"
               allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
 

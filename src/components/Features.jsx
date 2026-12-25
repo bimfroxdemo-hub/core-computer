@@ -51,11 +51,11 @@ export default function Features() {
           {features.map((item, index) => (
             <div
               key={index}
-              className="group bg-white  p-7 border border-gray-200 hover:border-blue-100 hover:shadow-xl transition-all duration-500 relative overflow-hidden"
+              className="group bg-white  p-7 border border-gray-200 hover:border-blue-100 hover:shadow-xl transition-all duration-500 relative overflow-hidden rounded-2xl"
             >
 
               {/* TOP ICON */}
-              <div className="w-14 h-14  bg-blue-50 text-blue-600 flex items-center justify-center mb-6 group-hover:scale-105 transition">
+              <div className="w-14 h-14  bg-blue-50 text-blue-600 flex items-center justify-center mb-6 group-hover:scale-105 transition rounded-xl">
                 {item.icon}
               </div>
 

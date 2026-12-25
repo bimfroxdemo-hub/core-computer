@@ -35,10 +35,9 @@ export default function Navbar() {
 
   const navLinks = [
     { name: "Home", path: "/" },
-    { name: "About", path: "/about" },
-    { name: "Services", path: "/services" },
     { name: "Products", path: "/products" },
-   
+    { name: "Services", path: "/services" },
+    { name: "About", path: "/about" },
     { name: "Contact", path: "/contact" },
   ];
 
@@ -51,8 +50,8 @@ export default function Navbar() {
         transition={{ duration: 0.3 }}
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-white/80 backdrop-blur-lg shadow-md border-b border-gray-100"
-            : "bg-white"
+            ? "bg-white/80 backdrop-blur-xl shadow-[0_8px_30px_-12px_rgba(15,23,42,0.25)] border-b border-slate-200/60"
+            : "bg-white border-b border-transparent"
         }`}
       >
         <div className="max-w-7xl mx-auto px-5 lg:px-10">
@@ -103,7 +102,7 @@ export default function Navbar() {
                 href="https://wa.me/918905120550"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-2.5 rounded-full bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-all duration-300 shadow-sm hover:shadow-md"
+                className="px-6 py-2.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 text-white text-sm font-semibold shadow-lg shadow-blue-600/25 hover:shadow-xl hover:shadow-blue-600/40 hover:-translate-y-0.5 transition-all duration-300"
               >
                 Build PC
               </a>

@@ -8,9 +8,10 @@ import { Link } from "react-router-dom";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0d0d0d] text-white overflow-hidden">
+    <footer className="relative bg-gradient-to-b from-[#050d24] to-[#02060f] text-white overflow-hidden">
+      <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[400px] rounded-full bg-sky-500/10 blur-3xl" />
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-16">
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-10 py-16">
 
         {/* ================= TOP SECTION ================= */}
         <div className="grid lg:grid-cols-12 gap-12 border-b border-white/10 pb-14">
@@ -34,7 +35,7 @@ export default function Footer() {
             {/* Clickable Contact Button */}
             <Link 
               to="/contact"
-              className="mt-8 inline-flex items-center gap-2 bg-sky-600 hover:bg-sky-700 duration-300 px-7 py-3 text-sm font-medium rounded-xl"
+              className="mt-8 inline-flex items-center gap-2 bg-gradient-to-r from-sky-500 to-blue-600 hover:-translate-y-0.5 shadow-lg shadow-sky-500/25 duration-300 px-7 py-3 text-sm font-semibold rounded-xl"
             >
               Contact Now <ArrowUpRight size={16} />
             </Link>
@@ -56,10 +57,11 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <h3 className="text-lg font-medium mb-6">Company</h3>
             <div className="space-y-4 text-sm text-gray-400">
-              <Link to="/about" className="block hover:text-white duration-300">About Us</Link>
+              <Link to="/" className="block hover:text-white duration-300">Home</Link>
               <Link to="/products" className="block hover:text-white duration-300">Products</Link>
-              <Link to="/contact" className="block hover:text-white duration-300">Contact</Link>
               <Link to="/services" className="block hover:text-white duration-300">Services</Link>
+              <Link to="/about" className="block hover:text-white duration-300">About Us</Link>
+              <Link to="/contact" className="block hover:text-white duration-300">Contact</Link>
             </div>
           </div>
 
@@ -117,10 +119,20 @@ export default function Footer() {
         </div>
 
         {/* ================= BOTTOM SECTION ================= */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+        <div className="pt-8 md:pr-20 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
 
           <p className="text-xs text-gray-500">
             © {new Date().getFullYear()} Core Computer & CCTV. All Rights Reserved.
+            <span className="mx-2 text-gray-700">|</span>
+            Designed &amp; Developed by{" "}
+            <a
+              href="https://bimfrox.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-sky-400 transition hover:text-sky-300"
+            >
+              Bimfrox
+            </a>
           </p>
 
           <div className="flex items-center gap-6 text-xs text-gray-500">
@@ -130,6 +142,7 @@ export default function Footer() {
           </div>
 
         </div>
+
 
       </div>
     </footer>

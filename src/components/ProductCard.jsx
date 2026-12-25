@@ -17,20 +17,22 @@ const ProductCard = ({ product, index = 0 }) => {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.45, delay: (index % 5) * 0.06 }}
       whileHover={{ y: -8 }}
-      className="group relative bg-white shadow-sm hover:shadow-2xl transition-shadow duration-300 flex flex-col"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm transition-all duration-300 hover:border-sky-200 hover:shadow-[0_24px_48px_-16px_rgba(14,116,144,0.35)]"
     >
       {/* IMAGE */}
-      <div className="relative h-[200px] bg-gradient-to-br from-sky-50 to-blue-50 flex items-center justify-center overflow-hidden">
+      <div className="relative h-[200px] bg-gradient-to-b from-slate-50 to-sky-50/70 flex items-center justify-center overflow-hidden">
         <motion.img
           src={product.image}
           alt={product.name}
-          className="h-full object-contain p-5"
+          className="h-full object-contain p-5 mix-blend-multiply"
           whileHover={{ scale: 1.12 }}
           transition={{ duration: 0.5 }}
         />
         <span
-          className={`absolute top-0 left-0 text-[10px] uppercase tracking-widest font-bold px-3 py-1.5 text-white ${
-            low ? "bg-amber-500" : "bg-sky-500"
+          className={`absolute top-3 left-3 rounded-full text-[10px] uppercase tracking-wider font-bold px-3 py-1 shadow-sm ring-1 ${
+            low
+              ? "bg-amber-50 text-amber-700 ring-amber-200"
+              : "bg-emerald-50 text-emerald-700 ring-emerald-200"
           }`}
         >
           {low ? "Low Stock" : "In Stock"}
@@ -39,7 +41,7 @@ const ProductCard = ({ product, index = 0 }) => {
           href={wa}
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute top-3 right-3 w-8 h-8 bg-white text-sky-600 flex items-center justify-center shadow-md hover:bg-sky-600 hover:text-white transition"
+          className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 text-sky-600 flex items-center justify-center shadow-md ring-1 ring-slate-200 hover:bg-sky-600 hover:text-white transition"
           aria-label="Enquire on WhatsApp"
         >
           <MessageCircle size={15} />
@@ -60,7 +62,7 @@ const ProductCard = ({ product, index = 0 }) => {
           </span>
           <Link
             to="/contact"
-            className="w-8 h-8 bg-sky-600 text-white flex items-center justify-center hover:bg-sky-700 transition"
+            className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center shadow-md shadow-sky-500/30 hover:-translate-y-0.5 transition"
             aria-label="View details"
           >
             <ArrowUpRight size={15} />

@@ -1,3 +1,4 @@
+import PageHero from "../components/PageHero.jsx";
 import { Helmet } from "react-helmet-async";
 
 export default function Gallery() {
@@ -53,42 +54,24 @@ export default function Gallery() {
           content="See our completed PC builds, CCTV installations and IT service projects."
         />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://yourdomain.com/gallery" />
+        <meta property="og:url" content="https://www.corecomputercctv.in/gallery" />
 
-        <link rel="canonical" href="https://yourdomain.com/gallery" />
+        <link rel="canonical" href="https://www.corecomputercctv.in/gallery" />
       </Helmet>
       {/* ✅ SEO END */}
 
       <section className="w-full bg-[#f5f5f3] overflow-hidden">
 
         {/* ================= GALLERY HERO ================= */}
-        <section className="relative w-full h-[60vh] overflow-hidden bg-black">
-
-          <img
-            src="https://i.pinimg.com/1200x/68/ce/bb/68cebb073ac28e39d98ba7a1ebe87111.jpg"
-            alt=""
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-
-          <div className="absolute inset-0 bg-black/55"></div>
-
-          <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 h-full flex items-center justify-center text-center">
-
-            <div>
-
-              <p className="text-[10px] uppercase tracking-[5px] text-blue-400 font-semibold">
-                Core Computer & CCTV
-              </p>
-
-              <h1 className="text-5xl md:text-6xl font-semibold text-white leading-tight mt-5">
-                Gallery
-              </h1>
-
-            </div>
-
-          </div>
-
-        </section>
+        <PageHero
+          crumb="Gallery"
+          eyebrow="Core Computer & CCTV"
+          title="Our"
+          highlight="Gallery"
+          subtitle="A look at our installations, repairs, builds and happy customers."
+          image="https://i.pinimg.com/1200x/68/ce/bb/68cebb073ac28e39d98ba7a1ebe87111.jpg"
+          compact
+        />
 
         {/* ================= TOP GRID ================= */}
         <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-24">
@@ -182,7 +165,7 @@ export default function Gallery() {
                 trusted support and premium quality.
               </p>
 
-              <button className="mt-8 border border-black px-7 py-3 text-sm hover:bg-black hover:text-white duration-300 w-fit">
+              <button className="mt-8 border border-black px-7 py-3 text-sm hover:bg-black hover:text-white duration-300 w-fit rounded-xl">
                 Explore More
               </button>
 
