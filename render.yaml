@@ -1,5 +1,5 @@
 # Render Blueprint: backend API (Express + MongoDB Atlas).
-# The website itself stays as your existing Render Static Site (not defined here).
+# core-api = backend, core-site = website (Static Site).
 services:
   - type: web
     name: core-api
@@ -14,7 +14,7 @@ services:
       - key: DB_NAME
         value: core_computer
       - key: CORS_ORIGIN
-        value: https://www.corecomputercctv.in,https://corecomputercctv.in
+        value: https://www.corecomputercctv.in,https://corecomputercctv.in,https://core-site.onrender.com
       - key: TRUST_PROXY
         value: "1"
       # Secrets: Render asks for these when you create the Blueprint (never put them in git).
@@ -28,3 +28,17 @@ services:
     #   name: uploads
     #   mountPath: /opt/render/project/src/server/uploads
     #   sizeGB: 1
+
+  - type: web
+    name: core-site
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://core-api-jf15.onrender.com
+    routes:
+      # React Router: every path serves index.html
+      - type: rewrite
+        source: /*
+        destination: /index.html
