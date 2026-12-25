@@ -1,0 +1,30 @@
+# Render Blueprint: backend API (Express + MongoDB Atlas).
+# The website itself stays as your existing Render Static Site (not defined here).
+services:
+  - type: web
+    name: core-api
+    runtime: node
+    plan: free            # photos in server/uploads are wiped on every deploy; see the disk block below
+    buildCommand: npm ci
+    startCommand: npm run server
+    healthCheckPath: /api/products
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: DB_NAME
+        value: core_computer
+      - key: CORS_ORIGIN
+        value: https://www.corecomputercctv.in,https://corecomputercctv.in
+      - key: TRUST_PROXY
+        value: "1"
+      # Secrets: Render asks for these when you create the Blueprint (never put them in git).
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+
+    # To keep uploaded product photos, switch `plan` to `starter` and uncomment:
+    # disk:
+    #   name: uploads
+    #   mountPath: /opt/render/project/src/server/uploads
+    #   sizeGB: 1

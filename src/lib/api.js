@@ -30,6 +30,12 @@ export async function api(path, { method = "GET", body, auth = false } = {}) {
 
   const data = await res.json().catch(() => null);
 
+  if (res.ok && data === null) {
+    throw new Error(
+      "The server did not return valid data. The backend API may not be connected (check VITE_API_URL)."
+    );
+  }
+
   if (!res.ok) {
     if (res.status === 401 && auth) setToken(null);
     const err = new Error(data?.error || `Request failed (${res.status})`);
